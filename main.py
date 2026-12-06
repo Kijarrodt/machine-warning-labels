@@ -31,6 +31,8 @@ def validate(line: str) -> None:
         raise ValueError("entry must be a single line")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    if line != line.strip():
+        raise ValueError("entry must not start or end with whitespace")
     # 150 characters: comfortably inside the limit, nothing to trim.
 
 
